@@ -1,0 +1,799 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sinu aur Kishu Ki Romantic Adventure 💖</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- GSAP for Smooth Fluid Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: radial-gradient(circle at 50% 50%, #1e0b36 0%, #0a0214 100%);
+            overflow-x: hidden;
+            color: #ffffff;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .romantic-title {
+            font-family: 'Dancing Script', cursive;
+        }
+        /* Custom Neon Glassmorphism */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 20px 50px rgba(244, 63, 94, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+        .glass-button {
+            background: linear-gradient(135deg, rgba(236, 72, 153, 0.4) 0%, rgba(168, 85, 247, 0.4) 100%);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .glass-button:hover {
+            background: linear-gradient(135deg, rgba(236, 72, 153, 0.7) 0%, rgba(168, 85, 247, 0.7) 100%);
+            box-shadow: 0 0 25px rgba(236, 72, 153, 0.6);
+            transform: translateY(-3px) scale(1.03);
+        }
+        /* Glowing Text */
+        .glow-text-pink {
+            text-shadow: 0 0 15px rgba(236, 72, 153, 0.8), 0 0 30px rgba(236, 72, 153, 0.4);
+        }
+        .glow-text-yellow {
+            text-shadow: 0 0 15px rgba(234, 179, 8, 0.8), 0 0 30px rgba(234, 179, 8, 0.4);
+        }
+        /* Dynamic Animated Background Blobs */
+        .liquid-blob {
+            position: absolute;
+            border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+            filter: blur(90px);
+            mix-blend-mode: plus-lighter;
+            pointer-events: none;
+            z-index: 0;
+            animation: morphing 15s infinite alternate ease-in-out;
+        }
+        @keyframes morphing {
+            0% {
+                border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+                transform: translate(0px, 0px) rotate(0deg) scale(1);
+            }
+            50% {
+                border-radius: 70% 30% 50% 50% / 30% 60% 40% 70%;
+                transform: translate(80px, -60px) rotate(180deg) scale(1.2);
+            }
+            100% {
+                border-radius: 50% 50% 30% 70% / 50% 30% 60% 40%;
+                transform: translate(-40px, 40px) rotate(360deg) scale(0.9);
+            }
+        }
+        /* Floating Emojis Animation */
+        .floating-heart {
+            position: absolute;
+            pointer-events: none;
+            animation: floatUp 4s linear infinite;
+        }
+        @keyframes floatUp {
+            0% {
+                transform: translateY(110vh) translateX(0) scale(0.5);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.9;
+            }
+            100% {
+                transform: translateY(-10vh) translateX(50px) scale(1.2);
+                opacity: 0;
+            }
+        }
+        /* Sound wave animation bar */
+        .wave-bar {
+            animation: bounceWave 0.8s ease-in-out infinite alternate;
+        }
+        @keyframes bounceWave {
+            0% { height: 4px; }
+            100% { height: 24px; }
+        }
+        /* Custom Scrolling styling */
+        .custom-scroll-box::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scroll-box::-webkit-scrollbar-thumb {
+            background: linear-gradient(#ec4899, #a855f7);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="relative min-h-screen flex flex-col justify-between overflow-hidden">
+
+    <!-- LIQUID GLOWING BACKGROUND BLOBS -->
+    <div class="liquid-blob w-80 h-80 bg-rose-600/30 top-10 left-[-10%]"></div>
+    <div class="liquid-blob w-96 h-96 bg-fuchsia-800/25 bottom-10 right-[-10%]" style="animation-delay: -3s;"></div>
+    <div class="liquid-blob w-72 h-72 bg-purple-600/20 top-1/2 left-1/3" style="animation-delay: -6s;"></div>
+
+    <!-- BACKGROUND MUSIC & DYNAMIC EQUALIZER -->
+    <audio id="romanticMusic" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Top Status Control Panel -->
+    <header class="w-full max-w-6xl mx-auto px-6 py-4 flex justify-between items-center z-50 relative">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-r from-pink-500 to-purple-600 flex items-center justify-center shadow-[0_0_15px_rgba(236,72,153,0.5)]">
+                <span class="text-xl animate-pulse">👑</span>
+            </div>
+            <div>
+                <h4 class="font-extrabold text-sm tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-pink-400 to-purple-400">SINU &amp; KISHU</h4>
+                <p class="text-[10px] text-gray-400 font-bold uppercase tracking-widest">Love Portal v3.0</p>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-4">
+            <!-- Neon Wave Visualizer -->
+            <div id="visualizer" class="hidden flex items-end gap-1 h-6">
+                <span class="wave-bar w-[3px] bg-pink-500 rounded-full" style="animation-delay: 0.1s"></span>
+                <span class="wave-bar w-[3px] bg-purple-500 rounded-full" style="animation-delay: 0.3s"></span>
+                <span class="wave-bar w-[3px] bg-rose-500 rounded-full" style="animation-delay: 0.5s"></span>
+                <span class="wave-bar w-[3px] bg-fuchsia-500 rounded-full" style="animation-delay: 0.2s"></span>
+            </div>
+            
+            <!-- Music Toggle Button -->
+            <button id="musicBtn" class="glass-button w-12 h-12 rounded-full flex items-center justify-center text-white text-base shadow-lg transition-all">
+                <i id="musicStatusIcon" class="fa-solid fa-music-slash"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN GAME WORKPORT -->
+    <main class="flex-grow flex items-center justify-center px-4 py-6 z-10 relative">
+
+        <!-- ================= INTRO LEVEL: BIOMETRIC FACE ID ================= -->
+        <section id="sec-biometric" class="w-full max-w-md glass-panel rounded-3xl p-8 text-center transition-all duration-500 scale-100">
+            <span class="text-xs bg-pink-500/20 text-pink-300 font-bold tracking-widest uppercase px-3 py-1 rounded-full border border-pink-500/30">System Check</span>
+            <h1 class="text-3xl font-extrabold mt-4 mb-2 tracking-tight">Sinu's Private Access</h1>
+            <p class="text-gray-400 text-sm mb-8 leading-relaxed">This terminal belongs to Kishu's favorite person. Tap to verify if you are actually Sinu.</p>
+
+            <div class="relative w-40 h-40 mx-auto mb-8 cursor-pointer group" onclick="simulateFingerprintScan()">
+                <!-- Outer Laser Rings -->
+                <div class="absolute inset-0 rounded-full border-2 border-dashed border-pink-500 animate-spin" style="animation-duration: 15s;"></div>
+                <div class="absolute -inset-2 rounded-full bg-gradient-to-tr from-pink-500 to-purple-600 opacity-20 blur-md group-hover:opacity-40 transition duration-500"></div>
+                <!-- Fingerprint icon with inner scanner line -->
+                <div class="absolute inset-2 rounded-full bg-black/40 flex items-center justify-center border border-white/10">
+                    <i class="fa-solid fa-fingerprint text-6xl text-pink-500 transition-transform duration-300 group-hover:scale-110"></i>
+                </div>
+            </div>
+
+            <button onclick="simulateFingerprintScan()" class="w-full glass-button text-white font-extrabold py-4 px-6 rounded-2xl flex items-center justify-center gap-3 shadow-xl">
+                <span>PRESS TO SCAN</span> <i class="fa-solid fa-shield-heart text-lg animate-pulse"></i>
+            </button>
+
+            <!-- Face Scanner Simulation Modal -->
+            <div id="face-scanner" class="hidden fixed inset-0 bg-black/95 z-50 flex flex-col items-center justify-center p-6">
+                <div class="relative w-64 h-64 mb-8">
+                    <!-- Scanner Laser target -->
+                    <div class="absolute inset-0 border-2 border-pink-500 rounded-[2.5rem] overflow-hidden">
+                        <div class="w-full h-1.5 bg-gradient-to-r from-pink-500 to-rose-500 absolute top-0 shadow-[0_0_20px_#ec4899] animate-bounce" style="animation-duration: 2.5s;"></div>
+                    </div>
+                    <!-- Camera simulator box -->
+                    <div class="absolute inset-2 bg-gradient-to-tr from-pink-900/20 to-purple-900/20 rounded-[2rem] flex items-center justify-center">
+                        <span class="text-7xl animate-pulse">👩</span>
+                    </div>
+                </div>
+                <h3 id="scan-head" class="text-2xl font-black text-pink-400 mb-1 tracking-wider uppercase glow-text-pink">Accessing Front Camera...</h3>
+                <p id="scan-sub" class="text-gray-400 text-sm text-center max-w-xs font-semibold">Scanning cheeks, beautiful eyes and general nakchadi expressions...</p>
+            </div>
+        </section>
+
+        <!-- ================= LEVEL 1: FUNNY AVATAR CONVERSATION ================= -->
+        <section id="sec-avatar-masti" class="hidden w-full max-w-md glass-panel rounded-3xl p-6 text-center transition-all duration-500 opacity-0 transform translate-y-12">
+            <span class="text-xs bg-purple-500/20 text-purple-300 font-bold tracking-widest uppercase px-3 py-1 rounded-full border border-purple-500/30 mb-4 inline-block">Masti Time! 🤪</span>
+            
+            <!-- Character Avatar Stage -->
+            <div class="relative mb-6 group select-none">
+                <div class="absolute -inset-1.5 bg-gradient-to-r from-pink-600 via-purple-600 to-red-600 rounded-3xl blur opacity-75 group-hover:opacity-100 transition duration-1000 animate-pulse"></div>
+                <div class="relative bg-black/60 rounded-2xl overflow-hidden shadow-2xl border border-white/10" id="mastiAvatarCard">
+                    <!-- Primary Uploaded Image 63801.jpg -->
+                    <img src="63801.jpg" alt="Sinu and Kishu" class="w-full h-auto object-cover max-h-80 mx-auto transition-transform duration-500 hover:scale-105" onerror="this.src='https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=600&auto=format&fit=crop';">
+                    
+                    <!-- Dynamic Dynamic Interaction Dialogue Bubble on Image -->
+                    <div id="masti-bubble" class="absolute top-4 left-4 right-4 bg-white text-black font-extrabold text-xs py-2.5 px-4 rounded-2xl rounded-tl-none shadow-2xl transition-all duration-300 border-2 border-pink-500 animate-bounce">
+                        Sinu: "Hum itne cute kaise hai waise? 😋"
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="text-2xl font-extrabold glow-text-pink mb-1">Masti Junction! ❤️</h3>
+            <p class="text-gray-300 text-sm mb-6 leading-relaxed">Apne avatar ko tap karo aur dekho dono ke mann me kya chalta hai! Let the funny thoughts flow!</p>
+
+            <div class="flex gap-3">
+                <button onclick="triggerAvatarTalk()" class="flex-1 glass-button font-bold py-3.5 px-4 rounded-xl text-xs sm:text-sm">
+                    💬 TAP TO CONVERSE
+                </button>
+                <button onclick="nextLevel(2)" class="flex-1 bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-extrabold py-3.5 px-4 rounded-xl text-xs sm:text-sm shadow-lg flex items-center justify-center gap-2">
+                    Aage Chalo <i class="fa-solid fa-circle-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= LEVEL 2: BEST FRIEND DAY SPECIAL ================= -->
+        <section id="sec-bf-celebration" class="hidden w-full max-w-md glass-panel rounded-3xl p-8 text-center transition-all duration-500 opacity-0 transform translate-y-12">
+            <div class="w-24 h-24 bg-gradient-to-tr from-pink-500/20 to-purple-500/20 rounded-full flex items-center justify-center mx-auto mb-6 shadow-inner border border-white/10">
+                <span class="text-5xl animate-bounce">🤝💝</span>
+            </div>
+
+            <span class="text-xs bg-yellow-500/20 text-yellow-300 font-bold tracking-widest uppercase px-3.5 py-1.5 rounded-full border border-yellow-500/30">Kal Hai Best Friend Day!</span>
+            
+            <h2 class="text-3xl font-extrabold mt-4 mb-3 leading-tight text-white">Best Friends se Soulmates Tak! 🥰</h2>
+            
+            <p class="text-gray-300 text-sm leading-relaxed mb-6">
+                Sinu, pehle dosti... fir khatti meethi baatein... fir masti... aur aaj tum mere dil ki rani ban gayi ho! Humara dosti wala bond hi humare sacha pyaar ka sabse bada secret hai. I love how we can talk about literally anything! 🫂
+            </p>
+
+            <div class="bg-black/40 rounded-2xl p-4 border border-white/5 text-left mb-6 space-y-2">
+                <div class="flex items-center gap-3 text-pink-300 text-sm">
+                    <i class="fa-solid fa-heart-circle-check text-base"></i>
+                    <span>Sari secret baatein share karna</span>
+                </div>
+                <div class="flex items-center gap-3 text-purple-300 text-sm">
+                    <i class="fa-solid fa-face-grin-squint-tears text-base"></i>
+                    <span>Ek dusre ka mazaak udana aur hasna</span>
+                </div>
+                <div class="flex items-center gap-3 text-rose-300 text-sm">
+                    <i class="fa-solid fa-ring text-base animate-pulse"></i>
+                    <span>Shaadi karke hamesha sath rehna!</span>
+                </div>
+            </div>
+
+            <button onclick="nextLevel(3)" class="w-full glass-button font-black py-4 px-6 rounded-2xl flex items-center justify-center gap-3">
+                Chalo, Next Game Khelein! <i class="fa-solid fa-gamepad text-lg"></i>
+            </button>
+        </section>
+
+        <!-- ================= LEVEL 3: RUNAWAY NO BUTTON & FUNNY QUIZ ================= -->
+        <section id="sec-quiz" class="hidden w-full max-w-md glass-panel rounded-3xl p-8 text-center transition-all duration-500 opacity-0 transform translate-y-12 relative min-h-[420px]">
+            <span class="text-xs bg-red-500/20 text-red-300 font-bold tracking-widest uppercase px-3 py-1 rounded-full border border-red-500/30 mb-4 inline-block">The Ultimate Loyalty Test</span>
+            <h2 class="text-2xl font-black mb-2">Sacchai ka Samna! 🤔</h2>
+            <p class="text-gray-300 text-sm mb-6 leading-relaxed">Ek simple sa question hai, dil se sacha answer choose karna warna screen pe hungama ho jayega! 😂</p>
+
+            <div class="bg-black/30 rounded-2xl p-4 mb-8 border border-white/10">
+                <p class="text-base font-extrabold text-pink-200">Kya tum kal Kishu ko treat dogi? (Sath me dher saara dular!)</p>
+            </div>
+
+            <!-- Double Interactive Options -->
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center relative h-36">
+                <!-- Yes Option -->
+                <button onclick="triggerQuizYes()" class="w-full sm:w-auto bg-green-500 hover:bg-green-600 text-white font-extrabold py-3.5 px-8 rounded-2xl shadow-lg transform transition hover:scale-105 active:scale-95 z-20">
+                    HAAN MERI JAAN! 🍫🍔
+                </button>
+
+                <!-- No Runaway Button -->
+                <button id="runawayBtn" class="absolute bg-red-600 text-white font-bold py-3 px-6 rounded-2xl shadow-lg border border-red-400 transition-all duration-200 whitespace-nowrap z-10">
+                    Nahi dungi! 😝
+                </button>
+            </div>
+
+            <p id="quiz-msg" class="text-pink-300 text-xs font-bold mt-4 min-h-[20px]"></p>
+        </section>
+
+        <!-- ================= LEVEL 4: INFINITE LOVE SCROLL ================= -->
+        <section id="sec-scroll" class="hidden w-full max-w-lg glass-panel rounded-3xl p-6 text-center transition-all duration-500 opacity-0 transform translate-y-12">
+            <span class="text-xs bg-pink-500/20 text-pink-300 font-bold tracking-widest uppercase px-3 py-1 rounded-full border border-pink-500/30 mb-2 inline-block">Scroll Challenge</span>
+            <h2 class="text-2xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-pink-400 to-rose-400 mb-1 leading-tight glow-text-pink">Endless Love Chamber!</h2>
+            <p class="text-gray-400 text-xs mb-4">Iskp scroll karo aur dekho Kishu ka pyaar tumhare liye kitna unlimited hai!</p>
+
+            <!-- Scroll Chamber with Particle Spammer -->
+            <div id="loveScrollBox" class="custom-scroll-box h-80 overflow-y-auto bg-black/45 rounded-2xl p-4 border border-pink-500/25 space-y-4 relative">
+                <!-- Starting lines -->
+                <div class="love-line text-pink-400 font-extrabold text-base romantic-title hover:scale-105 transition-all">I Love You meri Jaan my Sinu, ummmm ♥️💋🫂</div>
+                <div class="love-line text-rose-400 font-extrabold text-lg romantic-title hover:scale-105 transition-all">I Love You meri Jaan my Sinu, ummmm ♥️💋🫂</div>
+                <div class="love-line text-purple-400 font-extrabold text-md romantic-title hover:scale-105 transition-all">I Love You meri Jaan my Sinu, ummmm ♥️💋🫂</div>
+                <div class="love-line text-pink-300 font-extrabold text-lg romantic-title hover:scale-105 transition-all">I Love You meri Jaan my Sinu, ummmm ♥️💋🫂</div>
+            </div>
+
+            <p class="text-pink-400/50 text-[10px] uppercase font-bold tracking-widest mt-3 animate-pulse">👇 Scroll further inside the chamber to find the portal 👇</p>
+
+            <button onclick="nextLevel(5)" class="mt-4 w-full bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white font-extrabold py-3.5 rounded-2xl shadow-lg transition-transform active:scale-95">
+                Chalo Final Surprise Pe! ✨
+            </button>
+        </section>
+
+        <!-- ================= LEVEL 5: GRAND CELEBRATION PROPOSAL ================= -->
+        <section id="sec-proposal" class="hidden w-full max-w-lg glass-panel rounded-3xl p-8 text-center transition-all duration-500 opacity-0 transform translate-y-12 relative overflow-hidden">
+            <!-- Fireworks Canvas -->
+            <canvas id="fireworksCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+            <div class="relative z-10">
+                <span class="bg-yellow-500/20 text-yellow-300 text-xs px-4 py-1.5 rounded-full font-black uppercase tracking-wider border border-yellow-500/30 animate-pulse">Will You Be Mine Forever? 💍</span>
+                
+                <h1 class="text-4xl sm:text-5xl font-black mt-6 mb-2 tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-pink-400 via-rose-500 to-yellow-400 glow-text-pink leading-tight">
+                    Future Wife Sinu 💍
+                </h1>
+                
+                <!-- Center Avatar frame -->
+                <div class="relative w-44 h-44 mx-auto my-6 rounded-2xl overflow-hidden border-4 border-rose-500 shadow-[0_0_25px_rgba(244,63,94,0.6)]">
+                    <img src="63801.jpg" alt="Future Wife" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=600&auto=format&fit=crop';">
+                </div>
+
+                <div class="bg-black/60 backdrop-blur-md rounded-2xl p-5 mb-8 border border-white/10 text-left space-y-3 max-h-52 overflow-y-auto custom-scroll-box">
+                    <p class="text-gray-200 text-sm leading-relaxed">
+                        Meri pyaari **Sinu**, <br>
+                        Tumse pehli dosti thi, fir tum meri sabse sachi saheli bani, aur ab dosti se lekar life partner banne tak ka safar meri zindagi ka sabse khubsurat tohfa hai. Hum ladte hain, jhagadte hain, par sacha pyaar sirf tumhi se hai.
+                    </p>
+                    <p class="text-gray-200 text-sm leading-relaxed">
+                        Is Best Friend Day par, Kishu aapse ye beintehaan sacha sawaal poochta hai—Kya tum hamesha ke liye meri **Wife** bankar meri life ko sweet banaogi? 💖
+                    </p>
+                    <p class="text-right text-pink-400 font-bold romantic-title text-xl">- Tumhara Kishu 🫂</p>
+                </div>
+
+                <!-- Custom Interactive Fun Buttons -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                    <button onclick="triggerSurpriseEffect('chocolate')" class="bg-amber-600 hover:bg-amber-700 text-white font-bold py-3 px-4 rounded-xl text-xs sm:text-sm shadow-md transition-all">
+                        🍫 Chocolates
+                    </button>
+                    <button onclick="triggerSurpriseEffect('kiss')" class="bg-pink-600 hover:bg-pink-700 text-white font-bold py-3 px-4 rounded-xl text-xs sm:text-sm shadow-md transition-all">
+                        💋 Kisses
+                    </button>
+                    <button onclick="triggerSurpriseEffect('fireworks')" class="col-span-2 sm:col-span-1 bg-rose-600 hover:bg-rose-700 text-white font-bold py-3 px-4 rounded-xl text-xs sm:text-sm shadow-md transition-all">
+                        🎆 Sparkles
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="w-full text-center py-4 text-[10px] text-pink-400/40 uppercase tracking-widest z-10 relative">
+        Crafted with extreme passion by Kishu 💖 Only for Sinu
+    </footer>
+
+    <!-- INTERACTIVE JAVASCRIPT ENGINE -->
+    <script>
+        let currentLvl = 0;
+        let randomTrackPlaying = false;
+        
+        // Media elements
+        const romanticMusic = document.getElementById('romanticMusic');
+        const musicBtn = document.getElementById('musicBtn');
+        const musicStatusIcon = document.getElementById('musicStatusIcon');
+        const visualizer = document.getElementById('visualizer');
+
+        // Music Trigger Logic
+        musicBtn.addEventListener('click', () => {
+            if (romanticMusic.paused) {
+                romanticMusic.play().then(() => {
+                    musicStatusIcon.className = "fa-solid fa-volume-high text-pink-500 animate-pulse";
+                    visualizer.classList.remove('hidden');
+                }).catch(err => console.log("User action required", err));
+            } else {
+                romanticMusic.pause();
+                musicStatusIcon.className = "fa-solid fa-volume-xmark";
+                visualizer.classList.add('hidden');
+            }
+        });
+
+        // Trigger on initial click
+        document.body.addEventListener('click', function unlockAudio() {
+            if (romanticMusic.paused && !randomTrackPlaying) {
+                romanticMusic.play().then(() => {
+                    musicStatusIcon.className = "fa-solid fa-volume-high text-pink-500 animate-pulse";
+                    visualizer.classList.remove('hidden');
+                }).catch(() => {});
+                randomTrackPlaying = true;
+            }
+            document.body.removeEventListener('click', unlockAudio);
+        });
+
+        // EMOJI DRIFT (Auto Spawn Background Hearts)
+        function createBackgroundFloater() {
+            const container = document.body;
+            const heart = document.createElement('div');
+            const emojis = ['💖', '✨', '❤️', '💝', '😘', '🍕', '🌸'];
+            const randomEmoji = emojis[Math.floor(Math.random() * emojis.length)];
+
+            heart.className = 'floating-heart text-2xl';
+            heart.innerText = randomEmoji;
+            heart.style.left = `${Math.random() * 100}vw`;
+            heart.style.fontSize = `${Math.random() * 20 + 15}px`;
+            heart.style.animationDuration = `${Math.random() * 3 + 4}s`;
+            
+            container.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+        setInterval(createBackgroundFloater, 2500);
+
+        // STAGE MANAGEMENT TRANSITIONS
+        function nextLevel(lvlNum) {
+            const currentSection = document.querySelector('main > section:not(.hidden)');
+            const targetSecMap = {
+                0: 'sec-biometric',
+                1: 'sec-avatar-masti',
+                2: 'sec-bf-celebration',
+                3: 'sec-quiz',
+                4: 'sec-scroll',
+                5: 'sec-proposal'
+            };
+
+            const targetSection = document.getElementById(targetSecMap[lvlNum]);
+
+            // Transition out
+            gsap.to(currentSection, {
+                opacity: 0,
+                y: -30,
+                scale: 0.95,
+                duration: 0.5,
+                ease: 'power2.in',
+                onComplete: () => {
+                    currentSection.classList.add('hidden');
+                    targetSection.classList.remove('hidden');
+                    
+                    // Transition in
+                    gsap.fromTo(targetSection, 
+                        { opacity: 0, y: 30, scale: 0.95 },
+                        { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: 'power2.out' }
+                    );
+                }
+            });
+
+            currentLvl = lvlNum;
+
+            if (lvlNum === 4) {
+                initInfiniteLove();
+            } else if (lvlNum === 5) {
+                initCanvasFireworks();
+            }
+        }
+
+        // LEVEL 0: SCANNER SIMULATION
+        function simulateFingerprintScan() {
+            const scanner = document.getElementById('face-scanner');
+            const scanHead = document.getElementById('scan-head');
+            const scanSub = document.getElementById('scan-sub');
+
+            scanner.classList.remove('hidden');
+
+            setTimeout(() => {
+                scanHead.innerText = "Analyzing Facial Aura...";
+                scanSub.innerText = "Analyzing smile brightness... Warning: Extreme cuteness levels detected! ❤️";
+            }, 1800);
+
+            setTimeout(() => {
+                scanHead.innerText = "Access Granted! 🎉";
+                scanHead.className = "text-2xl font-black text-green-400 mb-1 tracking-wider uppercase";
+                scanSub.innerText = "Verification successful. Highly authentic and gorgeous Sinu verified! 💖";
+                confetti({
+                    particleCount: 100,
+                    spread: 70,
+                    origin: { y: 0.6 }
+                });
+            }, 3500);
+
+            setTimeout(() => {
+                scanner.classList.add('hidden');
+                nextLevel(1);
+            }, 5500);
+        }
+
+        // LEVEL 1: FUNNY MASTI TALKS
+        const dialogs = [
+            "Sinu: Hum itne cute kaise hai waise? 😋",
+            "Kishu: Mujhe to lagta hai khuda ne फुर्सत se banaya hai meri jaan ko! 🥰",
+            "Sinu: Achha suno, aaj meri favorite chocolate dilao na? 🍫",
+            "Kishu: Tum mango to sahi, tumhare liye toh chocolate ki baarish kar du! 💋",
+            "Sinu: Tum mujhse kitna pyaar karte ho?",
+            "Kishu: Jitni baar tumne mujhe pareshaan kiya hai, usse bhi zyada! 😂❤️",
+            "Sinu: Aur agar main kabhi thoda gussa ho jau toh?",
+            "Kishu: Toh main dular karke apni jaan ko hansa dunga! Huggies! 🫂"
+        ];
+        let dialogIdx = 0;
+
+        function triggerAvatarTalk() {
+            dialogIdx = (dialogIdx + 1) % dialogs.length;
+            const bubble = document.getElementById('masti-bubble');
+            
+            gsap.to(bubble, {
+                scale: 0.8, opacity: 0, duration: 0.15, onComplete: () => {
+                    bubble.innerText = dialogs[dialogIdx];
+                    gsap.to(bubble, { scale: 1, opacity: 1, duration: 0.3, ease: 'elastic.out(1, 0.5)' });
+                }
+            });
+
+            // Burst small confetti burst
+            confetti({
+                particleCount: 10,
+                spread: 30,
+                origin: { y: 0.5 }
+            });
+        }
+
+        // LEVEL 3: RUNAWAY QUIZ
+        const runawayBtn = document.getElementById('runawayBtn');
+        const quizMsg = document.getElementById('quiz-msg');
+
+        const runawayResponses = [
+            "Are waah, 'No' dabaogi? Bahut chalak! 😂",
+            "Oho! Phir se bhaga button. Ab pakdo! 🏃‍♀️",
+            "Nahi degi treat? Main to cheen ke khaunga! 😜",
+            "Sinu, you can't touch this option! 🚫",
+            "Locked forever! Haha! Choose HAAN MERI JAAN! 😍"
+        ];
+
+        function escapeButton() {
+            const container = document.getElementById('sec-quiz');
+            const contRect = container.getBoundingClientRect();
+            
+            // Safe boundaries inside the glass card
+            const maxX = contRect.width - runawayBtn.offsetWidth - 30;
+            const maxY = contRect.height - runawayBtn.offsetHeight - 120;
+
+            const targetX = Math.max(15, Math.random() * maxX);
+            const targetY = Math.max(140, Math.random() * maxY);
+
+            gsap.to(runawayBtn, {
+                left: `${targetX}px`,
+                top: `${targetY}px`,
+                scale: Math.max(0.7, Math.random() * 1.1),
+                duration: 0.25,
+                ease: 'power2.out'
+            });
+
+            // Trigger funny text line
+            quizMsg.innerText = runawayResponses[Math.floor(Math.random() * runawayResponses.length)];
+        }
+
+        runawayBtn.addEventListener('mouseenter', escapeButton);
+        runawayBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            escapeButton();
+        });
+
+        function triggerQuizYes() {
+            quizMsg.innerText = "Wow! Sweetest girl on earth has promised a treat! Kishu loves Sinu! 😘💘";
+            quizMsg.className = "text-green-400 text-sm font-black mt-4 animate-bounce";
+            
+            confetti({
+                particleCount: 120,
+                spread: 80,
+                origin: { y: 0.6 },
+                colors: ['#34d399', '#f43f5e', '#a78bfa']
+            });
+
+            setTimeout(() => {
+                nextLevel(4);
+            }, 3000);
+        }
+
+        // LEVEL 4: INFINITE LOVE
+        function initInfiniteLove() {
+            const box = document.getElementById('loveScrollBox');
+            const extraMessages = [
+                "I Love You meri Jaan my Sinu, ummmm ♥️💋🫂",
+                "Tum meri dosti bhi ho, aur meri life partner bhi! 👩‍❤️‍👨",
+                "Always with you, non-stop sweet fighting! 🥰",
+                "World's most gorgeous Future Wife! 💍🌸",
+                "Mujhe tumhare cute nakhre bahut pasand hain! 😂💗",
+                "Infinite hugs and wet kisses! 🫂💋"
+            ];
+
+            box.addEventListener('scroll', () => {
+                if (box.scrollHeight - box.scrollTop - box.clientHeight < 100) {
+                    // Populate multiple child elements
+                    for (let i = 0; i < 4; i++) {
+                        const randomMsg = extraMessages[Math.floor(Math.random() * extraMessages.length)];
+                        const element = document.createElement('div');
+                        
+                        // Give random warm text styling
+                        const styleClasses = ['text-pink-400', 'text-rose-400', 'text-purple-400', 'text-yellow-300'];
+                        const randomClass = styleClasses[Math.floor(Math.random() * styleClasses.length)];
+                        
+                        element.className = `${randomClass} font-extrabold text-base romantic-title hover:scale-105 transition-all`;
+                        element.innerText = randomMsg;
+                        
+                        box.appendChild(element);
+                    }
+                }
+            });
+        }
+
+        // LEVEL 5: PROPOSAL & REAL FIREWORKS CANVAS PHYSICS
+        let fwCanvas, fwCtx, fireworksList = [], sparklesList = [];
+
+        function initCanvasFireworks() {
+            fwCanvas = document.getElementById('fireworksCanvas');
+            fwCtx = fwCanvas.getContext('2d');
+            adjustCanvasSize();
+            window.addEventListener('resize', adjustCanvasSize);
+
+            // Trigger constant firework particles
+            setInterval(() => {
+                if (currentLvl === 5) {
+                    fireworksList.push(new FireworkShell());
+                }
+            }, 1000);
+
+            animateCanvasStage();
+        }
+
+        function adjustCanvasSize() {
+            if(fwCanvas) {
+                fwCanvas.width = fwCanvas.parentElement.clientWidth;
+                fwCanvas.height = fwCanvas.parentElement.clientHeight;
+            }
+        }
+
+        class FireworkShell {
+            constructor() {
+                this.x = Math.random() * fwCanvas.width;
+                this.y = fwCanvas.height;
+                this.targetY = Math.random() * (fwCanvas.height * 0.5) + 40;
+                this.velocity = Math.random() * 4 + 4;
+                this.color = `hsl(${Math.random() * 360}, 100%, 70%)`;
+            }
+
+            update() {
+                this.y -= this.velocity;
+                if (this.y <= this.targetY) {
+                    this.explodeShell();
+                    return false;
+                }
+                return true;
+            }
+
+            draw() {
+                fwCtx.beginPath();
+                fwCtx.arc(this.x, this.y, 3, 0, Math.PI * 2);
+                fwCtx.fillStyle = this.color;
+                fwCtx.fill();
+            }
+
+            explodeShell() {
+                const particleCount = 25;
+                for (let i = 0; i < particleCount; i++) {
+                    sparklesList.push(new ExplodedSpark(this.x, this.y, this.color));
+                }
+            }
+        }
+
+        class ExplodedSpark {
+            constructor(x, y, color) {
+                this.x = x;
+                this.y = y;
+                this.color = color;
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 4 + 1;
+                this.vx = Math.cos(angle) * speed;
+                this.vy = Math.sin(angle) * speed;
+                this.alpha = 1;
+                this.fade = Math.random() * 0.02 + 0.01;
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                this.vy += 0.04; // low gravity
+                this.alpha -= this.fade;
+                return this.alpha > 0;
+            }
+
+            draw() {
+                fwCtx.save();
+                fwCtx.globalAlpha = this.alpha;
+                fwCtx.beginPath();
+                fwCtx.arc(this.x, this.y, 2, 0, Math.PI * 2);
+                fwCtx.fillStyle = this.color;
+                fwCtx.fill();
+                fwCtx.restore();
+            }
+        }
+
+        function animateCanvasStage() {
+            if (currentLvl !== 5) return;
+            fwCtx.fillStyle = 'rgba(10, 2, 20, 0.25)'; // slight trail effect
+            fwCtx.fillRect(0, 0, fwCanvas.width, fwCanvas.height);
+
+            fireworksList = fireworksList.filter(fw => {
+                const alive = fw.update();
+                if (alive) fw.draw();
+                return alive;
+            });
+
+            sparklesList = sparklesList.filter(sparkle => {
+                const alive = sparkle.update();
+                if (alive) sparkle.draw();
+                return alive;
+            });
+
+            requestAnimationFrame(animateCanvasStage);
+        }
+
+        // TRIGGER FINAL SURPRISES
+        function triggerSurpriseEffect(type) {
+            if (type === 'chocolate') {
+                confetti({
+                    particleCount: 120,
+                    spread: 80,
+                    colors: ['#7c2d12', '#ea580c', '#fb923c']
+                });
+                notifyBottomAlert("🍫 Lots of sweet virtual chocolates sent to Sinu!");
+            } else if (type === 'kiss') {
+                confetti({
+                    particleCount: 140,
+                    spread: 90,
+                    colors: ['#f43f5e', '#ec4899', '#fda4af']
+                });
+                notifyBottomAlert("💋 Unlimited sweet forehead kisses sent to Sinu!");
+            } else if (type === 'fireworks') {
+                confetti({
+                    particleCount: 200,
+                    spread: 120,
+                    colors: ['#eab308', '#ec4899', '#a855f7', '#10b981']
+                });
+                notifyBottomAlert("🎆 Beautiful magical sky-sparks ignited for you!");
+            }
+        }
+
+        function notifyBottomAlert(message) {
+            const el = document.createElement('div');
+            el.className = "fixed bottom-16 inset-x-6 max-w-sm mx-auto bg-gradient-to-r from-pink-600 to-rose-600 text-white font-extrabold text-sm py-3 px-6 rounded-2xl shadow-2xl border border-pink-400 text-center animate-bounce z-50";
+            el.innerText = message;
+            document.body.appendChild(el);
+            
+            setTimeout(() => {
+                gsap.to(el, {
+                    opacity: 0,
+                    y: -40,
+                    duration: 0.6,
+                    onComplete: () => el.remove()
+                });
+            }, 3000);
+        }
+
+        // Perspective Tilt Effect for Conversation card on Level 1
+        const frameCard = document.getElementById('mastiAvatarCard');
+        if(frameCard) {
+            frameCard.addEventListener('mousemove', (e) => {
+                const rect = frameCard.getBoundingClientRect();
+                const mouseX = e.clientX - rect.left - rect.width / 2;
+                const mouseY = e.clientY - rect.top - rect.height / 2;
+                
+                gsap.to(frameCard, {
+                    rotateY: mouseX * 0.12,
+                    rotateX: -mouseY * 0.12,
+                    scale: 1.02,
+                    duration: 0.3,
+                    ease: 'power1.out'
+                });
+            });
+
+            frameCard.addEventListener('mouseleave', () => {
+                gsap.to(frameCard, {
+                    rotateY: 0,
+                    rotateX: 0,
+                    scale: 1,
+                    duration: 0.5,
+                    ease: 'power2.out'
+                });
+            });
+        }
+    </script>
+</body>
+</html>
+
+```
